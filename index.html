@@ -578,7 +578,8 @@ function orgaOf(p) {
   return all.filter(q => typeof q.orga !== "string" && firstName(q) === firstName(p)).length === 1 ? n : "";
 }
 // Nobody rates himself: an organizer is rated by the other three.
-function requiredRaters(p) { const o = orgaOf(p); return ORGA.filter(n => n !== o); }
+// skipRaters: organizers this player was unlocked without (their rating still counts if it comes later)
+function requiredRaters(p) { const o = orgaOf(p), skip = (p && p.skipRaters) || []; return ORGA.filter(n => n !== o && !skip.includes(n)); }
 function isSelf(p) { return !!state.me && orgaOf(p) === state.me; }
 // Positions: every organizer gives his own view (not for himself).
 // Main position = most votes as main position (tie: the one earlier in the position list).
